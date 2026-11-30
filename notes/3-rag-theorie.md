@@ -201,6 +201,7 @@ Nu we de context hebben moeten we deze verrijken (augmentation). Hier komt de ge
   }
 }
 ```
+
 Dus met deze metadata kunnen we de gebruiker meer informatie geven bij het geven van een antwoord (enrichment). We weten nu de inhoud, de vraag en waar de inhoud vandaan komt. Dit ziet er als volgt uit:
 
 ```mermaid
