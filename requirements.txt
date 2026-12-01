@@ -1,5 +1,6 @@
 langchain
 langchain-groq
+pathlib
 faiss-cpu
 tiktoken
 langchain-community
