@@ -15,6 +15,8 @@ pdfminer
 python-docx
 docx2txt
 pandas
+requests
+bs4
 openpyxl
 jq
 matplotlib
