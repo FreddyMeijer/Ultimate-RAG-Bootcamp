@@ -1,173 +1,180 @@
 # Ultimate RAG Bootcamp
 
-Nederlandstalige aantekeningen en voorbeelden voor het leren werken met Retrieval-Augmented Generation (RAG) op basis van de Udemy-cursus *Ultimate RAG Bootcamp*. De repository bevat theorie over RAG, handleidingen voor het opzetten van een lokale AI-omgeving met Anaconda, Ollama, Qwen en Nomic Embed Text, en een notebook als startpunt voor data-ingestion.
-
-## Doel van de repository
-
-Deze bootcamp-gids leert stap voor stap hoe je een RAG-oplossing kunt begrijpen en lokaal kunt opzetten. De materialen combineren:
-
-- theorie over Retrieval-Augmented Generation;
-- prompt engineering, fine-tuning en RAG;
-- embeddings, chunks, vector databases, retrieval en generation;
-- een lokale omgeving met Ollama en Qwen;
-- experimenten met LangChain, LangGraph en data-ingestion.
+Nederlandstalig leermateriaal voor Retrieval-Augmented Generation (RAG). Deze
+repository bevat RAG-theorie, installatie-instructies en een Jupyter Notebook
+waarin data-ingestion en het opknippen van tekst worden uitgelegd en
+uitgeprobeerd.
 
 ## Inhoud
 
-| Bestand of map | Beschrijving |
+| Pad | Beschrijving |
 | --- | --- |
-| [requirements.txt](requirements.txt) | Python-afhankelijkheden voor de RAG-experimenten |
-| [notes/1-installatie-anaconda.md](notes/1-installatie-anaconda.md) | Anaconda/Conda installeren en beheren op Linux |
-| [notes/2-installatie-ollama-en-qwen.md](notes/2-installatie-ollama-en-qwen.md) | Ollama, `qwen2.5:3b` en `nomic-embed-text` lokaal installeren |
-| [notes/3-rag-theorie.md](notes/3-rag-theorie.md) | Uitleg over RAG, prompt engineering en fine-tuning |
-| [notes/4-data-ingestion.ipynb](notes/4-data-ingestion.ipynb) | Startpunt voor experimenten met data-ingestion in Jupyter Notebook |
-| [src/ollama-test.py](src/ollama-test.py) | Python-script dat via de Ollama-bibliotheek een bericht naar `qwen2.5:3b` stuurt |
-| [data/](data/) | Voorbeeldbestanden met tekst voor de data-ingestion-experimenten |
-| [.gitignore](.gitignore) | Bestanden en mappen die Git niet moet opnemen |
-| [LICENSE](LICENSE) | GNU General Public License v3.0 |
-
-## Voorbeelddata
-
-De map `data/` bevat twee tekstbestanden die in het data-ingestion-notebook worden gebruikt:
-
-- `data/voorbeeld_1.txt` bevat *The Zen of Python* van Tim Peters.
-- `data/voorbeeld_2.txt` bevat een Engelstalige uitleg over machine learning.
-
-Het notebook maakt in eerste instantie zelf deze bestanden aan. Vervolgens demonstreert het hoe de tekst kan worden geladen in een standaard LangChain `Document` met `page_content` en `metadata`.
+| [notes/1-installatie-anaconda.md](notes/1-installatie-anaconda.md) | Een Python/Conda-omgeving aanmaken en gebruiken |
+| [notes/2-installatie-ollama-en-qwen.md](notes/2-installatie-ollama-en-qwen.md) | Ollama en de lokale modellen Qwen en Nomic Embed Text installeren |
+| [notes/3-rag-theorie.md](notes/3-rag-theorie.md) | RAG, prompt engineering, fine-tuning, embeddings, chunks en retrieval |
+| [notes/4-data-ingestion.ipynb](notes/4-data-ingestion.ipynb) | Voorbeelden voor het laden, verwerken en splitsen van data |
+| [src/ollama-test.py](src/ollama-test.py) | Een eenvoudige Ollama-chat via `qwen2.5:3b` |
+| [data/](data/) | Voorbeelddata in tekst- en HTML-formaat |
+| [requirements.txt](requirements.txt) | Python-afhankelijkheden voor de experimenten |
 
 ## Projectstructuur
 
 ```text
+Ultimate-RAG-Bootcamp/
 ├── data/
+│   ├── The Notebooks of Leonardo Da Vinci.txt
+│   ├── home.html
 │   ├── voorbeeld_1.txt
 │   └── voorbeeld_2.txt
-├── LICENSE
-├── .gitignore
-├── README.md
-├── requirements.txt
 ├── notes/
 │   ├── 1-installatie-anaconda.md
 │   ├── 2-installatie-ollama-en-qwen.md
 │   ├── 3-rag-theorie.md
 │   └── 4-data-ingestion.ipynb
-└── src/
-    └── ollama-test.py
+├── src/
+│   └── ollama-test.py
+├── LICENSE
+├── README.md
+└── requirements.txt
 ```
 
-## Aan de slag
+## Wat je kunt leren
 
-### Benodigdheden
+- Wanneer prompt engineering, fine-tuning of RAG geschikt is;
+- hoe documentdata wordt geladen en omgezet naar LangChain `Document`-objecten;
+- hoe tekst wordt opgedeeld in chunks;
+- hoe chunk-size, chunk-overlap en scheidingstekens het resultaat beïnvloeden;
+- hoe HTML wordt ontdaan van HTML-tags;
+- hoe een lokaal taalmodel via Ollama wordt aangeroepen;
+- hoe embeddings en een vector database in een RAG-pipeline worden gebruikt.
 
-* Linux
-* Anaconda of Miniconda
-* Python 3.11
-* Ollama
-* Het taalmodel `qwen2.5:3b`
-* Het embeddingmodel `nomic-embed-text` (voor RAG-experimenten)
-* Jupyter Notebook
+## Voorbeelddata
 
-Uitgebreide instructies vind je in [notes/1-installatie-anaconda.md](notes/1-installatie-anaconda.md) en [notes/2-installatie-ollama-en-qwen.md](notes/2-installatie-ollama-en-qwen.md).
+De map [data/](data/) bevat:
 
-### Repository ophalen
+- `voorbeeld_1.txt`: *The Zen of Python*;
+- `voorbeeld_2.txt`: een Engelstalige uitleg over machine learning;
+- `The Notebooks of Leonardo Da Vinci.txt`: tekst die het notebook via Project Gutenberg kan downloaden;
+- `home.html`: eenvoudige HTML voor het laden met een HTML-documentloader.
 
-Kloon de repository via Git en ga naar de hoofdmap:
+De eerste drie bestanden worden ook door code in het data-ingestion-notebook
+opnieuw aangemaakt of bijgewerkt. Het notebook heeft internettoegang nodig
+wanneer het Leonardo Da Vinci-tekst van Project Gutenberg downloadt.
+
+## Vereisten
+
+- Linux is de in de handleidingen gebruikte omgeving;
+- Python 3.11;
+- Conda, Anaconda of Miniconda;
+- Jupyter Notebook;
+- Ollama voor het lokale taalmodel.
+
+Gebruik het materiaal in een eigen Conda-omgeving om versieconflicten met
+andere Python-projecten te voorkomen.
+
+## Installeren
+
+Clone de repository en open de hoofdmap:
 
 ```bash
 git clone https://github.com/FreddyMeijer/Ultimate-RAG-Bootcamp.git
 cd Ultimate-RAG-Bootcamp
 ```
 
-Voer de overige commando's vanuit de hoofdmap van de repository uit, tenzij in de handleiding expliciet anders wordt vermeld.
-
-### 1. Python-omgeving instellen
-
-Maak een aparte Conda-omgeving en installeer de Python-afhankelijkheden vanuit de hoofdmap van de repository:
+Maak vervolgens een Conda-omgeving aan:
 
 ```bash
 conda create --name rag-bootcamp python=3.11
 conda activate rag-bootcamp
-pip install -r requirements.txt
-pip install ollama
-conda install jupyter
 ```
 
-Met `pip install -r requirements.txt` installeer je alle pakketten die in `requirements.txt` staan. De Ollama-Python-bibliotheek installeer je apart, omdat die niet in dat bestand is opgenomen.
+Installeer de Python-afhankelijkheden en Jupyter:
 
-Jupyter installeer je in dezelfde actieve omgeving, zodat het notebook de Python-omgeving met de projectafhankelijkheden gebruikt.
+```bash
+python -m pip install -r requirements.txt
+python -m pip install ollama notebook
+```
 
-### Python-afhankelijkheden
+De Ollama-Pythonbibliotheek staat niet in `requirements.txt`, daarom wordt
+die apart geïnstalleerd. Voor uitgebreidere Conda-instructies zie
+[notes/1-installatie-anaconda.md](notes/1-installatie-anaconda.md).
 
-Het requirements-bestand bevat onder andere pakketten voor:
+## Ollama instellen
 
-- LangChain, LangGraph en LangSmith-gerelateerde experimenten;
-- vector databases met FAISS en ChromaDB;
-- OpenAI- en Groq-integraties;
-- embeddings met Hugging Face en sentence-transformers;
-- het lezen van PDF-, Word-, CSV-, Excel- en andere gegevensbestanden;
-- rank-bm25, Wikipedia, Pandas en Matplotlib;
-- omgevingsvariabelen via `python-dotenv`.
-
-Voor API-gebaseerde diensten kunnen afzonderlijke API-sleutels nodig zijn. Bewaar deze in een lokaal `.env`-bestand en commit dit bestand niet. `.env` wordt door het repository-`.gitignore` uitgesloten.
-
-### 2. Ollama en modellen instellen
-
-Installeer Ollama met de [handleiding voor de lokale AI-omgeving](notes/2-installatie-ollama-en-qwen.md) en zorg dat de Ollama-service actief is. Download daarna de modellen:
+Installeer Ollama en de modellen die in de voorbeelden worden gebruikt:
 
 ```bash
 ollama pull qwen2.5:3b
 ollama pull nomic-embed-text
 ```
 
-Controleer de geïnstalleerde modellen met:
+Controleer de installatie en het bereikbare model:
 
 ```bash
+ollama --version
 ollama list
 ```
 
-`qwen2.5:3b` is nodig voor het voorbeeldscript. `nomic-embed-text` is bedoeld voor RAG-experimenten.
+Voor een volledige lokale installatie-instructie, inclusief de Ollama-service,
+zie [notes/2-installatie-ollama-en-qwen.md](notes/2-installatie-ollama-en-qwen.md).
 
-### 3. Voorbeeldscript uitvoeren
+## Voorbeeldscript uitvoeren
 
-Voer vanuit de hoofdmap van de repository het script uit:
+Start Ollama en voer vanuit de hoofdmap van de repository het voorbeeldscript
+uit:
 
 ```bash
 python src/ollama-test.py
 ```
 
-Het script maakt via de Ollama-bibliotheek verbinding met de lokale Ollama-service, stuurt het bericht "Hallo Qwen! Kun je mij helpen met mijn RAG Bootcamp?" naar `qwen2.5:3b` en toont het antwoord in de terminal.
+Het script stuurt het volgende bericht naar `qwen2.5:3b`:
 
-Als Ollama niet bereikbaar is, controleer dan of de Ollama-service draait en of `qwen2.5:3b` met `ollama list` wordt weergegeven.
+> Hallo Qwen! Kun je mij helpen met mijn RAG Bootcamp?
 
-### 4. Data-ingestion notebook openen
+Als Ollama niet reageert, controleer dan of de service draait en of
+`qwen2.5:3b` voorkomt in `ollama list`.
 
-Start Jupyter Notebook vanuit de hoofdmap van de repository:
+## Data-ingestion-notebook uitvoeren
+
+Het notebook gebruikt `Path.cwd().parent / "data"` om de voorbeelddata te
+vinden. Start Jupyter daarom vanuit de map `notes`:
 
 ```bash
-jupyter notebook
+cd notes
+jupyter notebook 4-data-ingestion.ipynb
 ```
 
-Open in de Jupyter-interface `notes/4-data-ingestion.ipynb`. Dit notebook is het startpunt voor de data-ingestion-experimenten en wordt verder uitgewerkt.
+Het notebook behandelt onder meer:
 
-Het notebook begint onder andere met:
+- het aanmaken van een LangChain `Document`;
+- `page_content` en `metadata`;
+- het laden van tekstbestanden met `TextLoader`;
+- het laden van meerdere bestanden met `DirectoryLoader`;
+- tekstopschoning en character-based splitting;
+- chunk-size en chunk-overlap;
+- `CharacterTextSplitter` en `RecursiveCharacterTextSplitter`;
+- het laden en verwerken van HTML.
 
-- het maken van een LangChain `Document`;
-- het toevoegen van `page_content` en metadata;
-- het maken van twee voorbeeldtekstbestanden;
-- het lezen van `.txt`-bestanden met een LangChain `TextLoader`;
-- de omslag van ruwe data naar een documentstructuur die geschikt is voor een RAG-pipeline.
+De inhoud is per onderwerp opgebouwd en kan als studienotitie worden uitgebreid.
+Niet ieder concept uit de theorie is al in een uitvoerbare applicatie verwerkt.
 
-De notebook staat aan het begin van het data-ingestiononderwerp. De inhoudsopgave noemt daarnaast verdere onderwerpen, zoals Markdown, PDF, Word, CSV/Excel, JSON/XML, webscraping, databases, audio/video-transcripties, geavanceerde technieken en best practices.
+## Python-pakketten
 
-## Onderwerpen in de aantekeningen
+`requirements.txt` bevat onder andere ondersteuning voor:
 
-De [RAG-theorie](notes/3-rag-theorie.md) behandelt:
+- LangChain, LangGraph en LangSmith;
+- FAISS en ChromaDB;
+- OpenAI- en Groq-integraties;
+- Hugging Face en sentence-transformers;
+- PDF-, Word-, CSV-, Excel-, JSON- en XML-bestanden;
+- webrequests, HTML, Pandas en Matplotlib;
+- environmentvariabelen via `python-dotenv`.
 
-- de werking van Retrieval-Augmented Generation;
-- het verschil tussen prompt engineering, fine-tuning en RAG;
-- de core componenten document ingestion, query processing en generation;
-- embeddings en de vectorruimte;
-- het opknippen van documenten in chunks;
-- retrieval, augmented context en enrichment;
-- de voor- en nadelen van RAG.
+API-gebaseerde integraties kunnen apart API-sleutels vereisen. Bewaar sleutels
+in een lokaal `.env`-bestand; dit bestand wordt door `.gitignore` uitgesloten
+van Git.
 
-De [Ollama-handleiding](notes/2-installatie-ollama-en-qwen.md) beschrijft daarnaast de installatie van Ollama, Qwen 2.5 3B en Nomic Embed Text, een voorbeeldprompt, modelbeheer en een voorbeeldarchitectuur voor een lokale RAG-assistent.
+## Licentie
+
+Dit project wordt verspreid onder de
+[GNU General Public License v3.0](LICENSE).
