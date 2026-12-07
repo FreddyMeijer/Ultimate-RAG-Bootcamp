@@ -20,6 +20,7 @@ bs4
 openpyxl
 jq
 matplotlib
+weasyprint
 ## Embeddings
 langchain-huggingface
 sentence-transformers
