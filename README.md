@@ -3,25 +3,43 @@
 Nederlandstalig leermateriaal voor Retrieval-Augmented Generation (RAG). Deze
 repository bevat RAG-theorie, installatie-instructies en een Jupyter Notebook
 waarin data-ingestion en het opknippen van tekst worden uitgelegd en
-uitgeprobeerd.
+uitgeprobeerd. Het project is bedoeld als leeromgeving: het is geen complete,
+kant-en-klare RAG-applicatie.
 
-## Inhoud
+## Inhoudsopgave
+
+- [Repository-inhoud](#repository-inhoud)
+- [Projectstructuur](#projectstructuur)
+- [Wat je kunt leren](#wat-je-kunt-leren)
+- [Voorbeelddata](#voorbeelddata)
+- [Vereisten](#vereisten)
+- [Installeren](#installeren)
+- [Ollama instellen](#ollama-instellen)
+- [Voorbeeldscript uitvoeren](#voorbeeldscript-uitvoeren)
+- [Data-ingestion-notebook uitvoeren](#data-ingestion-notebook-uitvoeren)
+- [Python-pakketten](#python-pakketten)
+- [Licentie](#licentie)
+
+## Repository-inhoud
 
 | Pad | Beschrijving |
 | --- | --- |
 | [notes/1-installatie-anaconda.md](notes/1-installatie-anaconda.md) | Een Python/Conda-omgeving aanmaken en gebruiken |
 | [notes/2-installatie-ollama-en-qwen.md](notes/2-installatie-ollama-en-qwen.md) | Ollama en de lokale modellen Qwen en Nomic Embed Text installeren |
 | [notes/3-rag-theorie.md](notes/3-rag-theorie.md) | RAG, prompt engineering, fine-tuning, embeddings, chunks en retrieval |
-| [notes/4-data-ingestion.ipynb](notes/4-data-ingestion.ipynb) | Voorbeelden voor het laden, verwerken en splitsen van data |
+| [notes/4-data-ingestion.ipynb](notes/4-data-ingestion.ipynb) | Voorbeelden voor het laden en verwerken van tekst, HTML en PDF, en het splitsen van data |
 | [src/ollama-test.py](src/ollama-test.py) | Een eenvoudige Ollama-chat via `qwen2.5:3b` |
-| [data/](data/) | Voorbeelddata in tekst- en HTML-formaat |
+| [data/](data/) | Voorbeelddata in tekst-, HTML- en PDF-formaat |
 | [requirements.txt](requirements.txt) | Python-afhankelijkheden voor de experimenten |
+| [.gitignore](.gitignore) | Bestanden en mappen die Git niet moet bijhouden |
 
 ## Projectstructuur
 
 ```text
 Ultimate-RAG-Bootcamp/
+├── .gitignore
 ├── data/
+│   ├── Group Psychology and The Analysis of The Ego.pdf
 │   ├── The Notebooks of Leonardo Da Vinci.txt
 │   ├── home.html
 │   ├── voorbeeld_1.txt
@@ -50,16 +68,16 @@ Ultimate-RAG-Bootcamp/
 
 ## Voorbeelddata
 
-De map [data/](data/) bevat:
+De map [data/](data/) bevat de bestanden die in de voorbeelden worden gebruikt:
 
 - `voorbeeld_1.txt`: *The Zen of Python*;
 - `voorbeeld_2.txt`: een Engelstalige uitleg over machine learning;
-- `The Notebooks of Leonardo Da Vinci.txt`: tekst die het notebook via Project Gutenberg kan downloaden;
-- `home.html`: eenvoudige HTML voor het laden met een HTML-documentloader.
+- `The Notebooks of Leonardo Da Vinci.txt`: lange tekst die het notebook van Project Gutenberg downloadt;
+- `home.html`: eenvoudige HTML voor het laden met een HTML-documentloader;
+- `Group Psychology and The Analysis of The Ego.pdf`: PDF-voorbeeld voor `PyPDFLoader`.
 
-De eerste drie bestanden worden ook door code in het data-ingestion-notebook
-opnieuw aangemaakt of bijgewerkt. Het notebook heeft internettoegang nodig
-wanneer het Leonardo Da Vinci-tekst van Project Gutenberg downloadt.
+Het notebook maakt de twee voorbeeldteksten opnieuw aan of werkt ze bij en
+downloadt de Leonardo da Vinci-tekst. Die download vereist internettoegang.
 
 ## Vereisten
 
@@ -153,7 +171,7 @@ Het notebook behandelt onder meer:
 - tekstopschoning en character-based splitting;
 - chunk-size en chunk-overlap;
 - `CharacterTextSplitter` en `RecursiveCharacterTextSplitter`;
-- het laden en verwerken van HTML.
+- het laden en verwerken van HTML en PDF-bestanden.
 
 De inhoud is per onderwerp opgebouwd en kan als studienotitie worden uitgebreid.
 Niet ieder concept uit de theorie is al in een uitvoerbare applicatie verwerkt.
